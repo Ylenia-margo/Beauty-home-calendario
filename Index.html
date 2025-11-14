@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Calendario dell'Avvento - Beauty Home</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #8b0000, #b30000);
+    font-family: "Georgia", serif;
+    text-align: center;
+    padding: 20px;
+    color: white;
+  }
+
+  h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #d4af37, #f6e27a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    font-weight: bold;
+  }
+
+  h2 {
+    font-size: 20px;
+    opacity: 0.9;
+    margin-bottom: 30px;
+  }
+
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .day {
+    padding: 22px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(212,175,55,0.6);
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    color: white;
+  }
+
+  .day.locked {
+    background: rgba(255,255,255,0.10);
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .day:hover:not(.locked) {
+    background: rgba(255,255,255,0.28);
+  }
+
+  .popup {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.95);
+    color: #8b0000;
+    padding: 30px;
+    border-radius: 15px;
+    width: 320px;
+    display: none;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    font-size: 20px;
+  }
+
+  .close {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #d4af37;
+    color: #8b0000;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Beauty Home</h1>
+<h2>🎄 Calendario dell'Avvento Elegante • Oro & Rosso 🎁</h2>
+
+<div class="calendar" id="calendar"></div>
+
+<div class="popup" id="popup">
+  <div id="popupText"></div>
+  <button class="close" onclick="closePopup()">Chiudi</button>
+</div>
+
+<script>
+const surprises = [
+  "1 Dicembre – Mini trattamento mani omaggio",
+  "2 Dicembre – Sconto 10% trattamento viso",
+  "3 Dicembre – Scrub mani + crema inclusa",
+  "4 Dicembre – Sopracciglia perfette: -20%",
+  "5 Dicembre – Booster illuminante in regalo",
+  "6 Dicembre – Trattamento labbra incluso",
+  "7 Dicembre – Sconto 10% su pedicure",
+  "8 Dicembre – Maschera viso idratante omaggio",
+  "9 Dicembre – Sopracciglia + pulizia speciale",
+  "10 Dicembre – Ceretta piccola scontata",
+  "11 Dicembre – Patch occhi illuminanti",
+  "12 Dicembre – Massaggio viso incluso",
+  "13 Dicembre – Smalto rosso natalizio omaggio",
+  "14 Dicembre – Mini trattamento anti-stress",
+  "15 Dicembre – Sconto 15% trattamento corpo",
+  "16 Dicembre – Crema mani luxury travel",
+  "17 Dicembre – Bonus fedeltà extra",
+  "18 Dicembre – Scrub corpo scontato",
+  "19 Dicembre – Applicazione smalto gratuita",
+  "20 Dicembre – Mini massaggio mani incluso",
+  "21 Dicembre – Consulenza skincare personalizzata",
+  "22 Dicembre – Trattamento illuminante festa",
+  "23 Dicembre – Sopracciglia + tinta scontate",
+  "24 Dicembre – 🎁 SUPER PREMIO: Trattamento Viso Luxury -25%!"
+];
+
+const today = new Date().getDate();
+const calendar = document.getElementById("calendar");
+
+for (let i = 1; i <= 24; i++) {
+  const box = document.createElement("div");
+  box.className = "day";
+  box.innerText = i;
+
+  if (i > today) box.classList.add("locked");
+
+  box.onclick = () => {
+    if (i > today) return;
+    openPopup(i);
+  };
+
+  calendar.appendChild(box);
+}
+
+function openPopup(day) {
+  document.getElementById("popupText").innerText = surprises[day - 1];
+  document.getElementById("popup").style.display = "block";
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
